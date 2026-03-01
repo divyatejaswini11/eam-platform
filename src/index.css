@@ -1,13 +1,78 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ================= LOGIN PAGE ================= */
+
+.login-bg {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #434343, #000000);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.login-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 15px;
+  width: 320px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.login-card input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: none;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 10px;
+  background: #00c6ff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background: #0072ff;
+}
+
+.login-hint {
+  font-size: 12px;
+  margin-top: 15px;
+  color: #ccc;
+}
+
+
+/* ================= ADMIN UNIQUE THEME ================= */
+
+.admin-unique-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2c3e50, #4ca1af);
+  padding-bottom: 50px;
+}
+
+/* Make admin text white */
+.admin-unique-bg .container {
+  color: white;
+}
+
+/* Stylish cards */
+.admin-unique-bg .card {
+  background: #fdfdfd;
+  color: black;
+}
+
+/* Smooth button styling */
+button {
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
 }

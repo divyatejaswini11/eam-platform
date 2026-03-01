@@ -1,23 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Login from "./pages/Login";
+import Admin from "./pages/Admin";
+import Student from "./pages/Student";
 
 function App() {
+  const [userRole, setUserRole] = useState(null);
+
+  const [events, setEvents] = useState([
+    { id: 1, title: "Football Match", description: "Inter college football", date: "10 March 2026" },
+    { id: 2, title: "Coding Contest", description: "Hackathon event", date: "15 March 2026" }
+  ]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      {userRole === null && <Login onLogin={setUserRole} />}
+
+      {userRole === "admin" && (
+        <Admin
+          onLogout={() => setUserRole(null)}
+          events={events}
+          setEvents={setEvents}
+        />
+      )}
+
+      {userRole === "student" && (
+        <Student
+          onLogout={() => setUserRole(null)}
+          events={events}
+        />
+      )}
     </div>
   );
 }
